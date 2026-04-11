@@ -1,0 +1,73 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  background: #ffffff;
+}
+
+#root {
+  width: 100%;
+}
+:root {
+    --bg-color: #f7f7fb;
+  --role-title-color: #000000;
+  --role-card-bg: rgba(255, 255, 255, 0.96);
+  --role-card-border: #d7dce6;
+  --role-card-text: #111111;
+  --role-arrow-color: #5b5b5b;
+}
+
+[data-theme='dark'] {
+  --bg-color: #07152f;
+  --role-title-color: #f8fafc;
+  --role-card-bg: rgba(255, 255, 255, 0.96);
+  --role-card-border: #d7dce6;
+  --role-card-text: #111111;
+  --role-arrow-color: #5b5b5b;
+}
+:root {
+  --login-page-bg: #f5f6fa;
+  --login-card-bg: #ffffff;
+  --login-card-border: #d7d7d7;
+  --login-title-color: #17157a;
+  --login-subtitle-color: #8a8a8a;
+  --login-label-color: #111111;
+  --login-input-border: #cfcfcf;
+  --login-input-bg: #fafafa;
+  --login-input-text: #333333;
+  --login-placeholder-color: #8c8c8c;
+  --login-icon-color: #9a9a9a;
+  --login-text-color: #222222;
+  --login-link-color: #1f1d82;
+  --login-divider-color: #222222;
+  --login-divider-line: #d8d8d8;
+  --login-google-border: #bdbdbd;
+  --login-google-bg: #ffffff;
+  --login-google-text: #111111;
+}
+
+[data-theme='dark'] {
+  --login-page-bg: #07152f;
+  --login-card-bg: #ffffff;
+  --login-card-border: #d7d7d7;
+  --login-title-color: #17157a;
+  --login-subtitle-color: #8a8a8a;
+  --login-label-color: #111111;
+  --login-input-border: #cfcfcf;
+  --login-input-bg: #fafafa;
+  --login-input-text: #333333;
+  --login-placeholder-color: #8c8c8c;
+  --login-icon-color: #9a9a9a;
+  --login-text-color: #222222;
+  --login-link-color: #1f1d82;
+  --login-divider-color: #222222;
+  --login-divider-line: #d8d8d8;
+  --login-google-border: #bdbdbd;
+  --login-google-bg: #ffffff;
+  --login-google-text: #111111;
+}

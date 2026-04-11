@@ -1,0 +1,678 @@
+.student-help-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.student-help-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.help-head h1 {
+  margin: 0 0 8px;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: #18233b;
+  font-weight: 800;
+}
+
+.help-head p {
+  margin: 0;
+  color: #444444;
+  font-size: 0.98rem;
+}
+
+.student-help-top-search {
+  width: 100%;
+  max-width: 440px;
+  height: 50px;
+  border: 1px solid #c8ccd2;
+  border-radius: 8px;
+  background: #fbfbfb;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.student-help-top-search svg {
+  font-size: 1.95rem;
+  color: #9c9c9c;
+  flex-shrink: 0;
+}
+
+.student-help-top-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #263247;
+  font-size: 0.96rem;
+}
+
+.student-help-main-card {
+  background: #ffffff;
+  border: 1px solid #d8dee7;
+  border-radius: 16px;
+  padding: 22px 20px 30px;
+  box-shadow: 0 2px 8px rgba(24, 36, 59, 0.04);
+}
+
+.student-help-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 28px;
+  margin-bottom: 22px;
+}
+
+.student-help-card {
+  min-height: 90px;
+  border: 1px solid #d8dfe9;
+  border-radius: 14px;
+  background: #f8fbff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 4px rgba(30, 40, 60, 0.04);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.student-help-card:hover,
+.student-help-card.active {
+  border-color: #b7d0f6;
+  box-shadow: 0 8px 20px rgba(76, 147, 239, 0.08);
+  transform: translateY(-1px);
+}
+
+.student-help-card.wide {
+  grid-column: 1 / -1;
+}
+
+.student-help-card-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.student-help-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #dfeafb;
+  color: #4c7ddd;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+
+.student-help-card-icon.doc {
+  border-radius: 12px;
+  width: 52px;
+  height: 52px;
+  background: #d9ecff;
+  color: #6aa3e7;
+  font-size: 1.9rem;
+}
+
+.student-help-card-text h3 {
+  margin: 0 0 4px;
+  color: #151515;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.student-help-card-text p {
+  margin: 0;
+  color: #2f2f2f;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.student-help-card-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9f9f9f;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.student-help-article-panel {
+  border: 1px solid #d8dee7;
+  border-radius: 14px;
+  background: #f9fbff;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.student-help-article-head {
+  margin-bottom: 14px;
+}
+
+.student-help-article-head h3 {
+  margin: 0 0 6px;
+  color: #1b2435;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.student-help-article-head p {
+  margin: 0;
+  color: #5d6878;
+  font-size: 0.94rem;
+}
+
+.student-help-article-list {
+  margin: 0;
+  padding-left: 22px;
+  color: #263247;
+}
+
+.student-help-article-list li {
+  margin-bottom: 10px;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+.student-help-faq-card {
+  background: #f9fbff;
+  border: 1px solid #d8dee7;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+.student-help-card-head {
+  margin-bottom: 18px;
+}
+
+.student-help-card-head h3 {
+  margin: 0 0 6px;
+  color: #1d2433;
+  font-size: 1.1rem;
+}
+
+.student-help-card-head p {
+  margin: 0;
+  color: #7c8796;
+  font-size: 0.92rem;
+}
+
+.student-help-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.student-help-faq-item {
+  padding: 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e4ebf4;
+}
+
+.student-help-faq-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.student-help-faq-top h4 {
+  margin: 0;
+  color: #1d2433;
+  font-size: 0.98rem;
+}
+
+.student-help-faq-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background: #eef4ff;
+  color: #377cf7;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.student-help-faq-item p {
+  margin: 12px 0 0;
+  color: #667386;
+  line-height: 1.7;
+  font-size: 0.92rem;
+}
+
+.student-help-contact-box {
+  width: 100%;
+  max-width: 602px;
+  margin: 18px auto 0;
+  background: #eef5fd;
+  border: 1px solid #d7e1ec;
+  border-radius: 16px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr 272px;
+  gap: 16px;
+  align-items: end;
+}
+
+.student-help-contact-content h3 {
+  margin: 0 0 14px;
+  color: #4a8ded;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.student-help-contact-content p {
+  margin: 0 0 16px;
+  color: #222222;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.student-help-contact-link-btn {
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #1d63cf;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.student-help-contact-link-btn svg {
+  font-size: 1.8rem;
+  color: #5b88e5;
+}
+
+.student-help-contact-btn {
+  width: 250px;
+  max-width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: #b40000;
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(180, 0, 0, 0.18);
+}
+
+.student-help-contact-illustration {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.student-help-illustration-box {
+  width: 100%;
+  height: 142px;
+  border: 1px solid #cbd6e2;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #edf5ff 0%, #e2eefb 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.student-help-illustration-box::before {
+  content: '';
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #b9d3f2;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+}
+
+.student-help-illustration-box::after {
+  content: '';
+  position: absolute;
+  left: 56px;
+  top: 52px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9ab7dd;
+  box-shadow:
+    0 14px 0 #9ab7dd,
+    0 28px 0 #9ab7dd;
+}
+
+.student-help-illustration-avatar {
+  position: relative;
+  width: 124px;
+  height: 128px;
+  z-index: 2;
+}
+
+.student-help-illustration-avatar .head {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 58px;
+  border-radius: 28px;
+  background: #f2c7a6;
+  z-index: 2;
+}
+
+.student-help-illustration-avatar .body {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 42px;
+  border-radius: 16px 16px 10px 10px;
+  background: #5da1d8;
+}
+
+.student-help-illustration-avatar .laptop {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 42px;
+  border-radius: 8px;
+  background: #6da6d6;
+  border: 1px solid #5088bb;
+}
+
+.student-help-illustration-avatar .laptop::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #dce8f3;
+}
+
+.student-help-illustration-avatar .headset {
+  position: absolute;
+  top: 26px;
+  width: 12px;
+  height: 34px;
+  border-radius: 10px;
+  background: #dfe6ef;
+  z-index: 3;
+}
+
+.student-help-illustration-avatar .headset.left {
+  left: 22px;
+}
+
+.student-help-illustration-avatar .headset.right {
+  right: 22px;
+}
+
+.student-help-illustration-avatar .mic {
+  position: absolute;
+  top: 66px;
+  right: 28px;
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: #546579;
+  z-index: 3;
+}
+
+.student-help-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.student-help-modal {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #dbe3ee;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.student-help-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e7edf5;
+}
+
+.student-help-modal-head h3 {
+  margin: 0;
+  color: #18233b;
+  font-size: 1.05rem;
+}
+
+.student-help-modal-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: #f3f6fb;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #415067;
+  font-size: 1.3rem;
+}
+
+.student-help-modal-body {
+  padding: 18px;
+}
+
+.student-help-modal-body p {
+  margin: 0 0 12px;
+  color: #425064;
+  line-height: 1.55;
+}
+
+.student-help-modal-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1100px) {
+  .student-help-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-help-card.wide {
+    grid-column: auto;
+  }
+
+  .student-help-contact-box {
+    max-width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .student-help-contact-illustration {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-help-top-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .help-head h1 {
+    font-size: 1.8rem;
+  }
+
+  .student-help-top-search {
+    max-width: 100%;
+  }
+
+  .student-help-main-card {
+    padding: 16px;
+  }
+
+  .student-help-card {
+    padding: 16px;
+  }
+
+  .student-help-contact-btn {
+    width: 100%;
+  }
+}
+/* ===== Dark theme only ===== */
+
+[data-theme='dark'] .student-help-page {
+  background: var(--bg-light);
+  color: var(--text);
+}
+
+/* titles */
+[data-theme='dark'] .help-head h1,
+[data-theme='dark'] .student-help-card-text h3,
+[data-theme='dark'] .student-help-article-head h3,
+[data-theme='dark'] .student-help-card-head h3,
+[data-theme='dark'] .student-help-faq-top h4,
+[data-theme='dark'] .student-help-contact-content h3,
+[data-theme='dark'] .student-help-modal-head h3 {
+  color: var(--text);
+}
+
+[data-theme='dark'] .help-head p,
+[data-theme='dark'] .student-help-card-text p,
+[data-theme='dark'] .student-help-article-head p,
+[data-theme='dark'] .student-help-faq-item p,
+[data-theme='dark'] .student-help-card-head p,
+[data-theme='dark'] .student-help-contact-content p,
+[data-theme='dark'] .student-help-modal-body p {
+  color: var(--muted);
+}
+
+/* search */
+[data-theme='dark'] .student-help-top-search {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .student-help-top-search input {
+  color: var(--text);
+}
+
+[data-theme='dark'] .student-help-top-search svg {
+  color: var(--muted);
+}
+
+/* main containers */
+[data-theme='dark'] .student-help-main-card,
+[data-theme='dark'] .student-help-article-panel,
+[data-theme='dark'] .student-help-faq-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+/* help cards */
+[data-theme='dark'] .student-help-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .student-help-card:hover,
+[data-theme='dark'] .student-help-card.active {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border-color: var(--primary);
+}
+
+[data-theme='dark'] .student-help-card-icon {
+  background: #223247;
+  color: var(--primary);
+}
+
+[data-theme='dark'] .student-help-card-arrow {
+  color: var(--muted);
+}
+
+/* article list */
+[data-theme='dark'] .student-help-article-list {
+  color: var(--text);
+}
+
+/* faq */
+[data-theme='dark'] .student-help-faq-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .student-help-faq-toggle {
+  background: var(--bg-soft);
+  color: var(--primary);
+}
+
+/* contact box */
+[data-theme='dark'] .student-help-contact-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .student-help-contact-link-btn {
+  color: var(--primary);
+}
+
+[data-theme='dark'] .student-help-contact-btn {
+  background: #b91c1c;
+}
+
+/* illustration */
+[data-theme='dark'] .student-help-illustration-box {
+  background: linear-gradient(180deg, #1c2a40 0%, #162033 100%);
+  border: 1px solid var(--border);
+}
+
+/* modal */
+[data-theme='dark'] .student-help-modal {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .student-help-modal-head {
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme='dark'] .student-help-modal-close {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+[data-theme='dark'] .student-help-modal-overlay {
+  background: rgba(15, 23, 42, 0.7);
+}

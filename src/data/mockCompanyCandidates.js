@@ -1,0 +1,73 @@
+import avatar1 from '../assets/universities.png'
+import avatar2 from '../assets/hero-students.png'
+import avatar3 from '../assets/how-it-works.png'
+import avatar4 from '../assets/presenter.png'
+import avatar5 from '../assets/question.png'
+
+export const mockCompanyCandidates = [
+  {
+    id: 'cand-001',
+    fullName: 'Chakib Rouibi',
+    university: 'MIT',
+    appliedFor: 'Software Engineering Intern',
+    appliedDate: 'Nov 21, 2025',
+    appliedTime: '11:30 a.m',
+    status: 'Pending',
+    skills: ['Java', 'Python', 'SQL'],
+    resume: 'Chakib-Rouibi-CV.pdf',
+    resumeUrl: '/cvs/Chakib-Rouibi-CV.pdf',
+    avatar: avatar1,
+  },
+  {
+    id: 'cand-002',
+    fullName: 'Fares Foughali',
+    university: 'MIT',
+    appliedFor: 'Software Engineering Intern',
+    appliedDate: 'Nov 21, 2025',
+    appliedTime: '11:30 a.m',
+    status: 'Pending',
+    skills: ['Java', 'React', 'Node'],
+    resume: 'Fares-Foughali-CV.pdf',
+    resumeUrl: '/cvs/Fares-Foughali-CV.pdf',
+    avatar: avatar2,
+  },
+  {
+    id: 'cand-003',
+    fullName: 'Malak Dib',
+    university: 'Mehri abd el hammid University',
+    appliedFor: 'Software Engineering Intern',
+    appliedDate: 'Nov 21, 2025',
+    appliedTime: '11:30 a.m',
+    status: 'Refused',
+    skills: ['UI', 'UX', 'Figma'],
+    resume: 'Malak-Dib-CV.pdf',
+    resumeUrl: '/cvs/Malak-Dib-CV.pdf',
+    avatar: avatar3,
+  },
+  {
+    id: 'cand-004',
+    fullName: 'Khawla bouguerra',
+    university: 'Mehri abd el hammid University',
+    appliedFor: 'Software Engineering Intern',
+    appliedDate: 'Nov 21, 2025',
+    appliedTime: '11:30 a.m',
+    status: 'Pending',
+    skills: ['Java', 'Python', 'SQL'],
+    resume: 'Khawla-bouguerra-CV.pdf',
+    resumeUrl: '/cvs/Khawla-bouguerra-CV.pdf',
+    avatar: avatar4,
+  },
+  {
+    id: 'cand-005',
+    fullName: 'Assia Dib',
+    university: 'Mehri abd el hammid University',
+    appliedFor: 'Software Engineering Intern',
+    appliedDate: 'Nov 21, 2025',
+    appliedTime: '11:30 a.m',
+    status: 'Accepted',
+    skills: ['React', 'JavaScript', 'CSS'],
+    resume: 'Assia-Dib-CV.pdf',
+    resumeUrl: '/cvs/Assia-Dib-CV.pdf',
+    avatar: avatar5,
+  },
+]

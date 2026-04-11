@@ -1,0 +1,40 @@
+import { mockInternships } from './mockInternships'
+
+export const mockApplications = [
+  {
+    id: 'app-001',
+    internshipId: mockInternships[0].id,
+    company: mockInternships[0].company,
+    title: mockInternships[0].title,
+    location: 'Annaba',
+    mode: 'Remote',
+    skills: ['Java', 'Node.js', 'UI/UX'],
+    status: 'Under Review',
+    date: '2 days ago',
+    logo: mockInternships[0].logo,
+  },
+  {
+    id: 'app-002',
+    internshipId: mockInternships[1].id,
+    company: mockInternships[1].company,
+    title: 'Product Design Intern',
+    location: 'Annaba',
+    mode: 'Remote',
+    skills: ['Java', 'Node.js', 'UI/UX'],
+    status: 'Accepted',
+    date: '2 days ago',
+    logo: mockInternships[1].logo,
+  },
+  {
+    id: 'app-003',
+    internshipId: mockInternships[2].id,
+    company: mockInternships[2].company,
+    title: 'Marketing Intern',
+    location: 'Annaba',
+    mode: 'Remote',
+    skills: ['Java', 'Node.js', 'UI/UX'],
+    status: 'Rejected',
+    date: '3 weeks ago',
+    logo: mockInternships[2].logo,
+  },
+]

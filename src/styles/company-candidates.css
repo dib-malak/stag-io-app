@@ -1,0 +1,410 @@
+.company-candidates-tabs {
+  margin-bottom: 24px;
+}
+
+.company-candidates-table-card {
+  background: white;
+  border: 1px solid #d4dce7;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+}
+
+.company-candidate-preview-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 21, 55, 0.18);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.company-candidate-preview-modal {
+  width: min(500px, 100%);
+  max-height: calc(100vh - 48px);
+  background: white;
+  border: 1px solid #d4dce7;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+.company-candidate-preview-body {
+  overflow-y: auto;
+  max-height: calc(100vh - 140px);
+}
+
+.company-candidates-table-head {
+  padding: 16px 18px;
+  background: #dfe8f6;
+  border-bottom: 1px solid #d4dce7;
+}
+
+.company-candidates-head-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.company-select-all-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+}
+
+.company-select-all-line input {
+  width: 18px;
+  height: 18px;
+}
+
+.company-bulk-actions {
+  position: relative;
+}
+
+.company-bulk-trigger {
+  border: 1px solid #d4dce7;
+  background: white;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.company-bulk-menu {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  min-width: 160px;
+  background: white;
+  border: 1px solid #d4dce7;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.company-bulk-menu button {
+  width: 100%;
+  border: none;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.company-bulk-menu button:hover {
+  background: #f5f7fb;
+}
+
+.company-candidates-table thead th {
+  background: #dfe8f6;
+}
+
+.company-candidates-table tbody td:first-child {
+  width: 44px;
+}
+
+.company-candidates-table tbody td input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+}
+
+.company-candidates-footer {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.company-candidates-pagination {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.company-candidates-pagination button {
+  width: 36px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #b7c0cc;
+  background: #eef2f7;
+  cursor: pointer;
+}
+
+.company-candidates-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.selected-row {
+  background: #071537 !important;
+  color: white;
+}
+
+.selected-row .company-table-user strong,
+.selected-row .company-table-user span,
+.selected-row td {
+  color: white;
+}
+
+.company-candidate-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid #dbe2eb;
+}
+
+.company-candidate-preview-head h2 {
+  margin: 0;
+  font-size: 30px;
+  color: #12192f;
+}
+
+.company-candidate-preview-head button {
+  background: transparent;
+  border: none;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+.company-candidate-profile {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #dbe2eb;
+}
+
+.company-candidate-profile img {
+  width: 86px;
+  height: 86px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.company-candidate-profile strong {
+  display: block;
+  font-size: 24px;
+}
+
+.company-candidate-profile span {
+  display: block;
+  margin-top: 6px;
+  color: #555;
+  font-size: 18px;
+}
+
+.company-candidate-meta,
+.company-candidate-skills,
+.company-candidate-resume {
+  padding: 16px 20px;
+  border-bottom: 1px solid #dbe2eb;
+}
+
+.company-candidate-meta p {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.company-cv-link-btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #3f82ea;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(63, 130, 234, 0.22);
+}
+
+.company-checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  font-size: 18px;
+}
+
+.company-candidate-actions {
+  display: flex;
+  gap: 16px;
+  padding: 10px 20px 24px;
+}
+
+.company-accept-btn,
+.company-refuse-btn {
+  min-width: 170px;
+  height: 54px;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.company-accept-btn:hover,
+.company-refuse-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+.company-accept-btn {
+  background: #468b46;
+}
+
+.company-refuse-btn {
+  background: #c10000;
+}
+
+.company-applied-date-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.company-applied-date-cell strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.company-applied-date-cell span {
+  font-size: 14px;
+  color: #333;
+}
+/* ===== Dark theme only ===== */
+
+[data-theme='dark'] .company-candidates-table-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+/* table head */
+[data-theme='dark'] .company-candidates-table-head,
+[data-theme='dark'] .company-candidates-table thead th {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+[data-theme='dark'] .company-select-all-line {
+  color: var(--text);
+}
+
+/* bulk actions */
+[data-theme='dark'] .company-bulk-trigger {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+[data-theme='dark'] .company-bulk-menu {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme='dark'] .company-bulk-menu button {
+  background: transparent;
+  color: var(--text);
+}
+
+[data-theme='dark'] .company-bulk-menu button:hover {
+  background: var(--bg-soft);
+}
+
+/* footer + pagination */
+[data-theme='dark'] .company-candidates-footer {
+  color: var(--text);
+}
+
+[data-theme='dark'] .company-candidates-pagination button {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* selected row */
+[data-theme='dark'] .selected-row {
+  background: #07152f !important;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .selected-row .company-table-user strong,
+[data-theme='dark'] .selected-row .company-table-user span,
+[data-theme='dark'] .selected-row td {
+  color: #ffffff;
+}
+
+/* preview overlay + modal */
+[data-theme='dark'] .company-candidate-preview-overlay {
+  background: rgba(7, 21, 47, 0.72);
+}
+
+[data-theme='dark'] .company-candidate-preview-modal {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* preview sections */
+[data-theme='dark'] .company-candidate-preview-head,
+[data-theme='dark'] .company-candidate-profile,
+[data-theme='dark'] .company-candidate-meta,
+[data-theme='dark'] .company-candidate-skills,
+[data-theme='dark'] .company-candidate-resume {
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme='dark'] .company-candidate-preview-head h2,
+[data-theme='dark'] .company-candidate-profile strong,
+[data-theme='dark'] .company-candidate-meta p,
+[data-theme='dark'] .company-checkbox-line,
+[data-theme='dark'] .company-applied-date-cell strong {
+  color: var(--text);
+}
+
+[data-theme='dark'] .company-candidate-profile span,
+[data-theme='dark'] .company-applied-date-cell span {
+  color: var(--muted);
+}
+
+[data-theme='dark'] .company-candidate-preview-head button {
+  color: var(--text);
+}
+
+[data-theme='dark'] .company-candidate-profile img {
+  border: 1px solid var(--border);
+}
+
+/* cv button */
+[data-theme='dark'] .company-cv-link-btn {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+
+/* action buttons */
+[data-theme='dark'] .company-accept-btn {
+  background: #15803d;
+}
+
+[data-theme='dark'] .company-refuse-btn {
+  background: #b91c1c;
+}

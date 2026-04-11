@@ -1,0 +1,36 @@
+.company-offers-card {
+  background: white;
+}
+
+.company-page-title-row {
+  margin-top: 20px;
+}
+
+.company-tabs {
+  margin-top: 4px;
+}
+/* ===== Dark theme only ===== */
+
+[data-theme='dark'] .company-offers-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+/* title spacing يبقى كما هو (ما نغير layout) */
+
+/* tabs */
+[data-theme='dark'] .company-tabs {
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .company-tabs button {
+  background: var(--card-bg);
+  color: var(--text);
+  border-right: 1px solid var(--border);
+}
+
+[data-theme='dark'] .company-tabs button.active,
+[data-theme='dark'] .company-tabs button:first-child {
+  background: var(--bg-soft);
+  color: var(--primary);
+}

@@ -1,0 +1,511 @@
+
+.university-settings-page-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 14px;
+}
+
+.university-settings-page-tabs button {
+  min-width: 140px;
+  border: 1px solid #d6dce6;
+  border-right: none;
+  background: #f5f6f8;
+  padding: 14px 24px;
+  cursor: pointer;
+  color: #5d6472;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.18s ease;
+}
+
+.university-settings-page-tabs button:first-child {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.university-settings-page-tabs button:last-child {
+  border-right: 1px solid #d6dce6;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.university-settings-page-tabs button.active {
+  color: #3f7ef0;
+  background: #fff;
+  box-shadow: inset 0 -2px 0 #3f7ef0;
+}
+
+.university-settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+  gap: 12px;
+}
+
+.university-settings-grid.bottom {
+  margin-top: 10px;
+}
+
+.university-settings-card {
+  background: #fff;
+  border: 1px solid #d9e1ec;
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.05);
+}
+
+.university-settings-main-card,
+.university-settings-overview-card {
+  min-height: 302px;
+}
+
+.university-settings-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px 12px;
+}
+
+.university-settings-card-head.no-divider {
+  border-bottom: none;
+}
+
+.university-settings-card-head strong {
+  font-size: 18px;
+  color: #1a223d;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.university-settings-card-head strong::before {
+  content: '';
+  width: 2px;
+  height: 22px;
+  border-radius: 999px;
+  background: #171717;
+  display: inline-block;
+}
+
+.university-settings-section-head strong::before {
+  display: none;
+}
+
+.university-settings-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #d9e1ec;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #3f7ef0;
+  font-weight: 600;
+}
+
+.university-settings-info-grid {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 12px;
+  padding: 10px 18px 18px;
+}
+
+.university-settings-summary-card {
+  border: 1px solid #d9e1ec;
+  border-radius: 0;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.university-settings-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #2b2b2b;
+  font-size: 14px;
+}
+
+.university-settings-summary-row strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.university-settings-summary-row p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.university-settings-summary-icon,
+.university-settings-chip-icon,
+.university-settings-notification-icon,
+.university-settings-security-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: #edf2fb;
+  color: #5b87ea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.university-settings-summary-icon {
+  border-radius: 50%;
+}
+
+.university-settings-chip-icon.success {
+  color: #78b44d;
+}
+
+.university-settings-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 12px;
+  align-content: start;
+  padding-top: 8px;
+}
+
+.university-settings-form-grid label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #222;
+  font-size: 14px;
+}
+
+.university-settings-form-grid input,
+.university-settings-form-grid select {
+  height: 38px;
+  border: 1px solid #d5dce7;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: #fff;
+  font-size: 14px;
+  width: 100%;
+  color: #444;
+  outline: none;
+}
+
+.university-settings-form-grid input:focus,
+.university-settings-form-grid select:focus {
+  border-color: #7da8ff;
+  box-shadow: 0 0 0 3px rgba(63, 126, 240, 0.08);
+}
+
+.university-settings-system-list {
+  padding: 10px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.university-settings-system-list div {
+  border: 1px solid #d9e1ec;
+  border-radius: 6px;
+  background: #fff;
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.university-settings-system-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.university-settings-system-list strong {
+  font-size: 17px;
+  color: #1b2238;
+}
+
+.university-settings-toggle-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.university-settings-toggle-card {
+  min-height: 48px;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #d9e1ec;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.university-settings-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #303030;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.university-settings-section-head strong {
+  gap: 12px;
+}
+
+.university-settings-section-head strong svg {
+  color: #4e82eb;
+  font-size: 24px;
+}
+
+.university-settings-notification-list,
+.university-settings-security-list {
+  padding: 10px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.university-settings-notification-row,
+.university-settings-security-list button {
+  border: 1px solid #d9e1ec;
+  border-radius: 12px;
+  background: #fff;
+  min-height: 48px;
+  padding: 0 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.university-settings-notification-label,
+.university-settings-security-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.university-settings-security-list button {
+  cursor: pointer;
+  font-size: 16px;
+  color: #2e2e2e;
+}
+
+.university-settings-security-list button svg:last-child {
+  color: #4e4e4e;
+  font-size: 14px;
+}
+
+.university-switch {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.university-switch input {
+  display: none;
+}
+
+.university-switch span {
+  position: absolute;
+  inset: 0;
+  background: #d2d8e3;
+  border-radius: 999px;
+  transition: 0.2s ease;
+}
+
+.university-switch span::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.2s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+}
+
+.university-switch input:checked + span {
+  background: #56b158;
+}
+
+.university-switch input:checked + span::after {
+  left: 27px;
+}
+
+.university-settings-page-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.university-settings-footer-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.university-settings-save-message {
+  margin: 0;
+  color: #2c8a37;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 1200px) {
+  .university-settings-grid,
+  .university-settings-toggle-row {
+    grid-template-columns: 1fr;
+  }
+
+  .university-settings-info-grid,
+  .university-settings-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .university-settings-page-tabs {
+    flex-wrap: wrap;
+  }
+
+  .university-settings-page-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+/* ===== Dark theme only ===== */
+
+[data-theme='dark'] .university-settings-page-tabs button {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+[data-theme='dark'] .university-settings-page-tabs button.active {
+  background: var(--card-bg);
+  color: var(--primary);
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+
+/* cards */
+[data-theme='dark'] .university-settings-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme='dark'] .university-settings-card-head strong {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-settings-card-head strong::before {
+  background: var(--border);
+}
+
+/* edit btn */
+[data-theme='dark'] .university-settings-edit-btn {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--primary);
+}
+
+/* summary */
+[data-theme='dark'] .university-settings-summary-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .university-settings-summary-row {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-settings-summary-row strong {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-settings-summary-row p {
+  color: var(--muted);
+}
+
+/* icons */
+[data-theme='dark'] .university-settings-summary-icon,
+[data-theme='dark'] .university-settings-chip-icon,
+[data-theme='dark'] .university-settings-notification-icon,
+[data-theme='dark'] .university-settings-security-icon {
+  background: var(--bg-soft);
+  color: var(--primary);
+}
+
+/* form */
+[data-theme='dark'] .university-settings-form-grid label {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-settings-form-grid input,
+[data-theme='dark'] .university-settings-form-grid select {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* system list */
+[data-theme='dark'] .university-settings-system-list div {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .university-settings-system-label,
+[data-theme='dark'] .university-settings-system-list strong {
+  color: var(--text);
+}
+
+/* toggle cards */
+[data-theme='dark'] .university-settings-toggle-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .university-settings-toggle-label {
+  color: var(--text);
+}
+
+/* notifications + security */
+[data-theme='dark'] .university-settings-notification-row,
+[data-theme='dark'] .university-settings-security-list button {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-settings-security-list button svg:last-child {
+  color: var(--muted);
+}
+
+/* switch */
+[data-theme='dark'] .university-switch span {
+  background: #2b3446;
+}
+
+[data-theme='dark'] .university-switch input:checked + span {
+  background: var(--primary);
+}
+
+/* footer */
+[data-theme='dark'] .university-settings-save-message {
+  color: #4ade80;
+}

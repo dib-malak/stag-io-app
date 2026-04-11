@@ -1,0 +1,316 @@
+.company-help-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 18px 40px;
+}
+
+/* HEADER */
+.company-help-header {
+  text-align: center;
+  margin: 8px 0 28px;
+}
+
+.company-help-header h1 {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 800;
+  color: #10182f;
+}
+
+.company-help-header p {
+  margin: 14px auto 0;
+  font-size: 24px;
+  color: #1e1e1e;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 18px;
+}
+
+.company-help-header p::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 600px;
+  max-width: 100%;
+  height: 1px;
+  background: #b9b9b9;
+}
+
+/* TOOLBAR */
+.company-help-toolbar {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  margin-bottom: 28px;
+}
+
+.company-chatbot-btn {
+  height: 66px;
+  border: 1px solid #d9e0ea;
+  border-right: none;
+  background: #dfe8f4;
+  font-size: 18px;
+  border-radius: 14px 0 0 14px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 26px;
+}
+
+.company-chatbot-emoji {
+  font-size: 28px;
+}
+
+.company-full-search {
+  height: 66px;
+  border: 1px solid #d9e0ea;
+  border-radius: 0 14px 14px 0;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  gap: 14px;
+}
+
+.company-full-search svg {
+  font-size: 28px;
+  color: #555;
+}
+
+.company-full-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 18px;
+}
+
+/* TITLE */
+.company-help-page h2 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+
+/* FAQ */
+.company-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.company-faq-item {
+  min-height: 70px;
+  border: 1px solid #d7dee8;
+  border-radius: 14px;
+  background: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  cursor: pointer;
+}
+
+.company-faq-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.company-faq-title {
+  font-size: 22px;
+  color: #111;
+}
+
+/* ICON */
+.company-faq-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4a82f0;
+  color: white;
+}
+
+.company-faq-icon svg {
+  font-size: 22px;
+  stroke-width: 2.2;
+}
+
+/* ARROW */
+.company-faq-arrow {
+  font-size: 28px;
+  color: #999;
+}
+
+/* BADGE */
+.company-faq-badge {
+  background: #b80000;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.company-help-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 18px 40px;
+}
+
+/* HEADER */
+.company-help-header {
+  text-align: center;
+  margin: 8px 0 28px;
+}
+
+.company-help-header h1 {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 800;
+  color: #10182f;
+}
+
+.company-help-header p {
+  margin: 14px auto 0;
+  font-size: 24px;
+  color: #1e1e1e;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 18px;
+}
+
+.company-help-header p::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 600px;
+  max-width: 100%;
+  height: 1px;
+  background: #b9b9b9;
+}
+
+/* TOOLBAR */
+.company-help-toolbar {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  margin-bottom: 28px;
+}
+
+.company-chatbot-btn {
+  height: 66px;
+  border: 1px solid #d9e0ea;
+  border-right: none;
+  background: #dfe8f4;
+  font-size: 18px;
+  border-radius: 14px 0 0 14px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 26px;
+}
+
+.company-chatbot-emoji {
+  font-size: 28px;
+}
+
+.company-full-search {
+  height: 66px;
+  border: 1px solid #d9e0ea;
+  border-radius: 0 14px 14px 0;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  gap: 14px;
+}
+
+.company-full-search svg {
+  font-size: 28px;
+  color: #555;
+}
+
+.company-full-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 18px;
+}
+
+/* TITLE */
+.company-help-page h2 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+
+/* FAQ */
+.company-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.company-faq-item {
+  min-height: 70px;
+  border: 1px solid #d7dee8;
+  border-radius: 14px;
+  background: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  cursor: pointer;
+}
+
+.company-faq-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.company-faq-title {
+  font-size: 22px;
+  color: #111;
+}
+
+/* ICON */
+.company-faq-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4a82f0;
+  color: white;
+}
+
+.company-faq-icon svg {
+  font-size: 22px;
+  stroke-width: 2.2;
+}
+
+/* ARROW */
+.company-faq-arrow {
+  font-size: 28px;
+  color: #999;
+}
+
+/* BADGE */
+.company-faq-badge {
+  background: #b80000;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}

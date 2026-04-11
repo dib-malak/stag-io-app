@@ -1,0 +1,35 @@
+import { createStudentModel } from '../models/studentModel'
+
+export const mockStudents = [
+  createStudentModel({
+    id: 'stu-001',
+    firstName: 'Assia',
+    lastName: 'Dib',
+    fullName: 'Assia Dib',
+    email: 'assiadib@univ-constantine2.dz',
+    password: '12345678',
+    phone: '0776451207',
+    university: 'Abdelhamid Mehri Constantine 2 University',
+    faculty: 'Computer Science',
+    specialty: 'Information Technology',
+    level: 'L3',
+    city: 'Constantine',
+    wilaya: 'Constantine',
+    about: 'Computer science student passionate about frontend development.',
+    skills: ['React', 'JavaScript', 'CSS', 'Node.js'],
+    github: 'https://github.com/assia',
+    linkedin: 'https://linkedin.com/in/assia',
+    portfolio: 'https://assia-portfolio.com',
+    cvFileName: 'Assia_Dib_CV.pdf',
+    profileCompleted: 80,
+    stats: {
+      applied: 8,
+      accepted: 3,
+      declined: 1,
+    },
+    savedInternshipIds: ['int-001', 'int-002'],
+    applicationIds: ['app-001', 'app-002'],
+    messageThreadIds: ['msg-001'],
+    notifications: [],
+  }),
+]

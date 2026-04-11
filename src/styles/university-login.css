@@ -1,0 +1,137 @@
+.university-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf2fa;
+  padding: 24px;
+}
+
+.university-login-card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 34px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.university-login-logo {
+  width: 150px;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.university-login-card h1 {
+  text-align: center;
+  margin: 0 0 8px;
+  font-size: 42px;
+  color: #1a2340;
+}
+
+.university-login-card p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.university-login-card label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.university-login-input {
+  height: 52px;
+  border: 1px solid #d8deea;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+
+.university-login-input input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 16px;
+}
+
+.university-login-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: #3f82ea;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.university-login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(63, 130, 234, 0.24);
+}
+
+.university-login-error {
+  color: #c10000;
+  margin-bottom: 12px;
+}
+
+.university-login-demo {
+  margin-top: 16px;
+  text-align: center;
+  color: #666;
+}
+/* ===== Dark theme only ===== */
+
+[data-theme='dark'] .university-login-page {
+  background: var(--bg-light);
+}
+
+[data-theme='dark'] .university-login-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme='dark'] .university-login-card h1 {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-login-card p,
+[data-theme='dark'] .university-login-demo {
+  color: var(--muted);
+}
+
+[data-theme='dark'] .university-login-card label {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-login-input {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .university-login-input input {
+  background: transparent;
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-login-input input::placeholder {
+  color: var(--muted);
+}
+
+[data-theme='dark'] .university-login-btn {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme='dark'] .university-login-error {
+  color: #f87171;
+}

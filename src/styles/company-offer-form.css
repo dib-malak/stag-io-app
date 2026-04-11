@@ -1,0 +1,372 @@
+.company-offer-form-page {
+  min-height: 100vh;
+  background: #f3f5f8;
+  padding: 22px 24px 30px;
+  box-sizing: border-box;
+}
+
+.company-offer-page-back {
+  margin-bottom: 18px;
+}
+
+.company-offer-form-card {
+  background: #e7eef9;
+  border: 1px solid #ced8e6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.company-form-section-title {
+  background: #dfe8f6;
+  color: #12192f;
+  font-size: 22px;
+  font-weight: 800;
+  padding: 18px 26px;
+}
+
+.company-form-body {
+  padding: 18px 26px 24px;
+}
+
+.company-form-body label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #1c1c1c;
+}
+
+.company-required-star {
+  color: #f06b61;
+}
+
+.company-form-input {
+  width: 100%;
+  height: 52px;
+  border: 1px solid #d6dce5;
+  border-radius: 14px;
+  background: white;
+  padding: 0 16px;
+  font-size: 18px;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+}
+
+.company-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 26px;
+}
+
+.company-editor-box {
+  border: 1px solid #d6dce5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+}
+
+.company-editor-toolbar {
+  padding: 14px 18px;
+  border-bottom: 1px solid #d6dce5;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.company-editor-box textarea {
+  width: 100%;
+  min-height: 170px;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 16px 18px;
+  font-size: 18px;
+  box-sizing: border-box;
+  background: white;
+}
+
+.company-skills-row {
+  min-height: 56px;
+  border: 1px solid #d6dce5;
+  border-radius: 14px;
+  background: white;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.company-selected-skills {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.company-skill-tag-btn {
+  border: none;
+  cursor: pointer;
+}
+
+.company-add-skill-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 6px;
+}
+
+.company-skill-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 250px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #d6dce5;
+  border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+  z-index: 20;
+  padding: 10px 0;
+}
+
+.company-skill-option {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+}
+
+.company-skill-option:hover {
+  background: #eef4ff;
+}
+
+.company-skill-option input {
+  width: 16px;
+  height: 16px;
+}
+
+.company-setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.company-setting-row p {
+  margin: 6px 0 0;
+  color: #777;
+  font-size: 16px;
+}
+
+.company-toggle {
+  position: relative;
+  width: 88px;
+  height: 42px;
+  display: inline-block;
+}
+
+.company-toggle input {
+  display: none;
+}
+
+.company-toggle span {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #3f82ea;
+}
+
+.company-toggle span::after {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  top: 4px;
+  right: 4px;
+  background: #fff;
+}
+
+.company-toggle input:not(:checked) + span {
+  background: #d2d8e2;
+}
+
+.company-toggle input:not(:checked) + span::after {
+  left: 4px;
+  right: auto;
+}
+
+.company-form-footer {
+  padding: 28px 26px 22px;
+  display: grid;
+  grid-template-columns: 220px 220px 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.company-form-main-btn,
+.company-form-secondary-btn {
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.company-form-main-btn {
+  justify-self: center;
+}
+
+.company-form-secondary-btn {
+  justify-self: center;
+}
+
+.company-danger-link {
+  border: none;
+  background: transparent;
+  color: #b40000;
+  font-size: 16px;
+  cursor: pointer;
+  justify-self: end;
+}
+
+@media (max-width: 900px) {
+  .company-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-form-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .company-danger-link {
+    justify-self: start;
+  }
+
+  .company-add-skill-btn {
+    margin-left: 0;
+  }
+
+  .company-skill-dropdown {
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+}
+
+/* ===== Dark theme only ===== */
+
+[data-theme='dark'] .company-offer-form-page {
+  background: var(--bg-light);
+  color: var(--text);
+}
+
+/* main card */
+[data-theme='dark'] .company-offer-form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+/* section title */
+[data-theme='dark'] .company-form-section-title {
+  background: var(--bg-soft);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+/* labels */
+[data-theme='dark'] .company-form-body label {
+  color: var(--text);
+}
+
+/* inputs */
+[data-theme='dark'] .company-form-input {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+[data-theme='dark'] .company-form-input::placeholder {
+  color: var(--muted);
+}
+
+/* editor */
+[data-theme='dark'] .company-editor-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .company-editor-toolbar {
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+[data-theme='dark'] .company-editor-box textarea {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+/* skills row */
+[data-theme='dark'] .company-skills-row {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .company-add-skill-btn {
+  color: var(--primary);
+}
+
+/* dropdown */
+[data-theme='dark'] .company-skill-dropdown {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme='dark'] .company-skill-option {
+  color: var(--text);
+}
+
+[data-theme='dark'] .company-skill-option:hover {
+  background: var(--bg-soft);
+}
+
+/* settings */
+[data-theme='dark'] .company-setting-row p {
+  color: var(--muted);
+}
+
+/* toggle */
+[data-theme='dark'] .company-toggle span {
+  background: var(--primary);
+}
+
+[data-theme='dark'] .company-toggle input:not(:checked) + span {
+  background: #2b3446;
+}
+
+/* footer buttons */
+[data-theme='dark'] .company-form-main-btn {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+[data-theme='dark'] .company-form-secondary-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* danger */
+[data-theme='dark'] .company-danger-link {
+  color: #f87171;
+}

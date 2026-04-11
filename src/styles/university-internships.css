@@ -1,0 +1,373 @@
+.university-internships-top-panel {
+  margin-bottom: 20px;
+}
+
+.university-internships-top-companies-grid {
+  padding: 14px 18px;
+  gap: 6px 26px;
+}
+
+.university-internships-top-company-row {
+  height: 42px;
+  border: 1px solid #d8e0ea;
+  border-radius: 12px;
+  padding: 0 16px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.university-internships-top-company-row .left strong {
+  font-size: 16px;
+  color: #1a1a1a;
+}
+
+.university-internships-top-company-row .right {
+  gap: 18px;
+}
+.university-internships-top-company-row .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.university-top-company-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6f6f6f;
+  font-size: 14px;
+}
+
+.university-top-company-stat strong {
+  color: #111;
+  font-size: 18px;
+}
+
+.university-top-company-stat.students strong {
+  color: #3f7ef0;
+}
+
+.university-internships-main-panel {
+  border: 1px solid #d6dde8;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.university-internships-filter-row {
+  grid-template-columns: 1fr 140px 120px 142px;
+  gap: 10px;
+  padding: 16px 12px;
+}
+
+.university-internships-search {
+  height: 50px;
+}
+
+.university-internships-search input,
+.university-internships-filter-row select {
+  font-size: 15px;
+}
+
+.university-internships-search-btn {
+  height: 50px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 16px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.university-internships-tabbar {
+  border-top: 1px solid #d9e1ec;
+  padding: 12px 12px 10px;
+  gap: 8px;
+}
+
+.university-internships-tabbar button {
+  min-width: 100px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.university-internships-page-layout {
+  border-top: 1px solid #d9e1ec;
+}
+
+.university-internships-side-filter {
+  background: #fff;
+}
+
+.university-internships-side-filter .filter-box-head {
+  background: #dfe7f2;
+  color: #22314f;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.university-internships-side-filter label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: #3a3a3a;
+  font-size: 15px;
+}
+
+.university-internships-side-filter label span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.university-internships-side-filter label small {
+  color: #6f6f6f;
+  font-size: 14px;
+}
+
+.university-internships-side-filter input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #4b7ef1;
+  cursor: pointer;
+}
+
+.university-internships-cards-grid {
+  gap: 14px 18px;
+  padding: 16px;
+}
+
+.university-internships-card {
+  border: 1px solid #d8e0ea;
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.university-internships-card .top {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 12px;
+  padding: 12px 14px 10px;
+  align-items: start;
+}
+
+.university-internships-card .top img {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.university-internships-card .mid strong {
+  display: block;
+  font-size: 18px;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.university-internships-card .mid p {
+  margin: 0 0 6px;
+  color: #666;
+  font-size: 14px;
+}
+
+.university-internships-card .mid .dot {
+  margin: 0 6px;
+}
+
+.university-internship-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 14px;
+}
+
+.university-green-status {
+  background: #5ab35c;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 8px;
+  height: fit-content;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.university-internships-card .bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #d9e1ec;
+  padding: 8px 14px;
+}
+
+.university-internship-applicants {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6a6a6a;
+  font-size: 14px;
+}
+
+.university-internship-applicants strong {
+  color: #111;
+  font-size: 16px;
+}
+
+.university-internships-details-btn {
+  min-width: 118px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  background: #d9d9d9;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.university-internships-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px 14px;
+  border: 1px dashed #d7deea;
+  border-radius: 14px;
+  color: #6b7280;
+  background: #fff;
+}
+
+@media (max-width: 1200px) {
+  .university-internships-filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .university-internships-top-companies-grid,
+  .university-internships-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .university-internships-page-layout {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== Dark theme only ===== */
+
+[data-theme='dark'] .university-internships-top-company-row {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .university-internships-top-company-row .left strong {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-top-company-stat {
+  color: var(--muted);
+}
+
+[data-theme='dark'] .university-top-company-stat strong {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-top-company-stat.students strong {
+  color: var(--primary);
+}
+
+/* main panel */
+[data-theme='dark'] .university-internships-main-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* filters */
+[data-theme='dark'] .university-internships-filter-row input,
+[data-theme='dark'] .university-internships-filter-row select {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-internships-search-btn {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* tabbar */
+[data-theme='dark'] .university-internships-tabbar,
+[data-theme='dark'] .university-internships-page-layout {
+  border-top: 1px solid var(--border);
+}
+
+[data-theme='dark'] .university-internships-tabbar button {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-internships-tabbar button.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* side filter */
+[data-theme='dark'] .university-internships-side-filter {
+  background: var(--card-bg);
+  border-right: 1px solid var(--border);
+}
+
+[data-theme='dark'] .university-internships-side-filter .filter-box-head {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-internships-side-filter label {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-internships-side-filter label small {
+  color: var(--muted);
+}
+
+/* cards */
+[data-theme='dark'] .university-internships-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .university-internships-card .mid strong {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-internships-card .mid p,
+[data-theme='dark'] .university-internship-duration,
+[data-theme='dark'] .university-internship-applicants {
+  color: var(--muted);
+}
+
+[data-theme='dark'] .university-internship-applicants strong {
+  color: var(--text);
+}
+
+[data-theme='dark'] .university-internships-card .bottom {
+  border-top: 1px solid var(--border);
+}
+
+/* buttons */
+[data-theme='dark'] .university-internships-details-btn {
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+[data-theme='dark'] .university-green-status {
+  background: #15803d;
+  color: #fff;
+}
+
+/* empty */
+[data-theme='dark'] .university-internships-empty {
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  color: var(--muted);
+}
