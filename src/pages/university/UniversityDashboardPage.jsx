@@ -18,8 +18,10 @@ import {
 import '../../styles/university-dashboard.css'
 import '../../styles/university-shared.css'
 import { useLanguage } from '../../useLanguage'
+import { useNavigate } from 'react-router-dom'
 
 function UniversityDashboardPage() {
+  const navigate = useNavigate()
   const dashboard = getUniversityDashboard()
   const validations = getUniversityValidations()
   const agreementQueue = getUniversityAgreementQueue()
@@ -152,139 +154,152 @@ function UniversityDashboardPage() {
           value="25"
           note={t.thisWeek}
           tint="mint"
+           
         />
       </div>
+    <div className="university-dashboard-grid">
 
-      <div className="university-dashboard-two-cols">
-        <section className="university-card">
-          <div className="university-card-title">{t.internshipPlacementRate}</div>
+  {/* Placement */}
+  <section className="university-card placement-card">
+    <div className="university-card-title">{t.internshipPlacementRate}</div>
 
-          <div className="university-placement-wrap">
-            <div
-              className="university-donut"
-              style={{
-                background: `conic-gradient(#4b7cf3 0 ${dashboard.placementRate}%, #d9e5ff ${dashboard.placementRate}% 100%)`,
-              }}
+    <div className="university-placement-wrap">
+      <div
+        className="university-donut"
+        style={{
+          background: `conic-gradient(#4b7cf3 0 ${dashboard.placementRate}%, #d9e5ff ${dashboard.placementRate}% 100%)`,
+        }}
+      >
+        <div className="university-donut-inner">{dashboard.placementRate}%</div>
+      </div>
+
+      <div className="university-placement-legend">
+        <div className="university-legend-box">
+          <div className="university-legend-icon approved">
+            <HiCheck />
+          </div>
+          <div>
+            <p>{t.approved}</p>
+            <strong>3,500</strong>
+          </div>
+        </div>
+
+        <div className="university-legend-box">
+          <div className="university-legend-icon unplaced">
+            <HiExclamationCircle />
+          </div>
+          <div>
+            <p>{t.unplaced}</p>
+            <strong>1,700</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Pending Validations */}
+  <section
+  className="university-card validations-card clickable-card"
+  onClick={() => navigate('/university/agreements')}
+>
+    <div className="university-card-title">{t.pendingValidations}</div>
+
+    <div className="university-validation-list">
+      {validations.map((item) => (
+        <div key={item.id} className="university-validation-row">
+
+          <div className="university-validation-user">
+            <img src={item.avatar} />
+            <div>
+              <strong>{item.studentName}</strong>
+              <p>{item.internshipTitle}</p>
+            </div>
+          </div>
+
+          <div className="university-validation-company">
+            <div className="company-line">
+              <img src={item.companyLogo} />
+              <span>{item.companyName}</span>
+            </div>
+            <small>{item.requestedAt}</small>
+          </div>
+
+          <div className="university-validation-actions">
+            <button
+              className="university-green-btn"
+              onClick={() => handleValidate(item)}
             >
-              <div className="university-donut-inner">{dashboard.placementRate}%</div>
-            </div>
+              {t.validate}
+            </button>
 
-            <div className="university-placement-legend">
-              <div className="university-legend-box">
-                <div className="university-legend-icon approved">
-                  <HiCheck />
-                </div>
-                <div>
-                  <p>{t.approved}</p>
-                  <strong>3,500</strong>
-                </div>
-              </div>
-
-              <div className="university-legend-box">
-                <div className="university-legend-icon unplaced">
-                  <HiExclamationCircle />
-                </div>
-                <div>
-                  <p>{t.unplaced}</p>
-                  <strong>1,700</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="university-card">
-          <div className="university-card-title">{t.pendingValidations}</div>
-
-          <div className="university-validation-list">
-            {validations.map((item) => (
-              <div key={item.id} className="university-validation-row">
-                <div className="university-validation-user">
-                  <img src={item.avatar} alt={item.studentName} />
-                  <div>
-                    <strong>{item.studentName}</strong>
-                    <p>{item.internshipTitle}</p>
-                  </div>
-                </div>
-
-                <div className="university-validation-company">
-                  <img src={item.companyLogo} alt={item.companyName} />
-                  <span>{item.companyName}</span>
-                </div>
-
-                <small>{item.requestedAt}</small>
-
-                <div className="university-validation-actions">
-                  <button
-                    type="button"
-                    className="university-green-btn"
-                    onClick={() => handleValidate(item)}
-                  >
-                    {t.validate}
-                  </button>
-                  <button
-                    type="button"
-                    className="university-red-btn"
-                    onClick={() => handleReject(item.id)}
-                  >
-                    {t.reject}
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      <div className="university-dashboard-two-cols dashboard-bottom">
-        <section className="university-card">
-          <div className="university-card-title">{t.internshipAgreements}</div>
-          <p className="university-card-subtext">
-            {t.agreementDescription}
-          </p>
-
-          <div className="university-agreement-queue">
-            {agreementQueue.map((item) => (
-              <div key={item.id} className="university-agreement-queue-row">
-                <div className="university-agreement-left">
-                  <img src={item.avatar} alt={item.studentName} />
-                  <strong>{item.studentName}</strong>
-                  <img src={item.companyLogo} alt={item.companyName} className="mini-logo" />
-                  <span>{item.companyName}</span>
-                </div>
-
-                <div className="university-agreement-right">
-                  <span>{item.requestedAt}</span>
-                  <button
-                    type="button"
-                    className="university-check-btn"
-                    onClick={() => handleAgreementApprove(item.id)}
-                  >
-                    ✓
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="university-card">
-          <div className="university-chart-title-row">
-            <div className="university-card-title">{t.monthlyInternships}</div>
-            <span>{t.chartPeriod}</span>
+            <button
+              className="university-red-btn"
+              onClick={() => handleReject(item.id)}
+            >
+              {t.reject}
+            </button>
           </div>
 
-          <div className="university-bar-chart">
-            {dashboard.monthlyInternships.map((item) => (
-              <div key={item.label} className="university-bar-col">
-                <div className="university-bar-lines" />
-                <div className="university-bar" style={{ height: `${item.value}px` }} />
-                <span>{item.label}</span>
-              </div>
-            ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Agreements */}
+  <section className="university-card agreements-card">
+    <div className="university-card-title">{t.internshipAgreements}</div>
+
+    <p className="university-card-subtext">
+      {t.agreementDescription}
+    </p>
+
+    <div className="university-agreement-queue">
+      {agreementQueue.map((item) => (
+        <div key={item.id} className="university-agreement-queue-row">
+
+          <div className="university-agreement-left">
+            <img src={item.avatar} />
+            <strong>{item.studentName}</strong>
+            <img src={item.companyLogo} className="mini-logo" />
+            <span>{item.companyName}</span>
           </div>
-        </section>
-      </div>
+
+          <div className="university-agreement-right">
+            <span>{item.requestedAt}</span>
+            <button
+              className="university-check-btn"
+              onClick={() => handleAgreementApprove(item.id)}
+            >
+              ✓
+            </button>
+          </div>
+
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Chart */}
+  <section className="university-card chart-card">
+    <div className="university-chart-title-row">
+      <div className="university-card-title">{t.monthlyInternships}</div>
+      <span>{t.chartPeriod}</span>
+    </div>
+
+    <div className="university-bar-chart">
+      {dashboard.monthlyInternships.map((item) => (
+        <div key={item.label} className="university-bar-col">
+          <div className="university-bar-lines" />
+          <div className="university-bar" style={{ height: `${item.value}px` }} />
+          <span>{item.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+</div>
+      
+
     </UniversityLayout>
   )
 }

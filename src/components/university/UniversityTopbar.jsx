@@ -134,7 +134,7 @@ function UniversityTopbar({ title = '' }) {
         title: t.pendingValidations,
         message: t.validationMessage(validations.length),
         time: t.now,
-        route: '/university/dashboard',
+        route: '/university/agreements',
       })
     }
 

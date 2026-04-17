@@ -51,15 +51,15 @@
   color: #1d7d22;
 }
 
-.university-dashboard-two-cols {
-  grid-template-columns: 1.03fr 1fr;
-  gap: 16px;
-  margin-top: 24px;
-  align-items: start;
-}
 
+.university-dashboard-two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start; /* مهم */
+}
 .dashboard-bottom {
-  margin-top: 30px;
+  margin-top: 10px;
 }
 
 .university-dashboard-card {
@@ -135,12 +135,23 @@
   background: #c3532d;
 }
 
-.university-validation-row {
-  grid-template-columns: 1.35fr 0.78fr 0.5fr auto;
-  gap: 12px;
-  padding: 10px 14px;
-  min-height: 67px;
-  border-bottom: 1px solid #e2e7ef;
+
+.university-validation-user strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.university-validation-user p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.university-validation-company span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .university-validation-user img {
@@ -160,11 +171,6 @@
   color: #666;
 }
 
-.university-validation-company {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 
 .university-validation-company img {
   width: 16px;
@@ -185,19 +191,9 @@
   white-space: nowrap;
 }
 
-.university-validation-actions {
-  gap: 8px;
-}
 
-.university-green-btn,
-.university-red-btn {
-  min-width: 78px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 700;
-}
+
+
 
 .university-green-btn {
   background: #0f7f1d;
@@ -447,13 +443,15 @@
   color: var(--muted);
 }
 /* =========================================
-   SAFE FIX FOR DASHBOARD TEXT OVERLAP
+   CLEAN VALIDATION (FIXED)
    ========================================= */
 
 .university-validation-row {
-  grid-template-columns: minmax(260px, 1.5fr) minmax(120px, 0.8fr) minmax(95px, auto) auto;
-  gap: 14px;
+  display: flex;
   align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e2e7ef;
 }
 
 .university-validation-user,
@@ -462,18 +460,30 @@
   min-width: 0;
 }
 
+/* LEFT */
 .university-validation-user {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex: 1;
 }
 
 .university-validation-user img {
+  width: 45px;
+  height: 45px;
   flex-shrink: 0;
+}
+
+.university-validation-user div {
+  display: flex;
+  flex-direction: column;
 }
 
 .university-validation-user strong {
   display: block;
+  font-size: 16px;
+  line-height: 1.15;
+  color: #111827;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -483,77 +493,87 @@
   margin-top: 3px;
   font-size: 14px;
   color: #666;
-  white-space: normal;
-  word-break: normal;
-  overflow-wrap: normal;
+  line-height: 1.2;
 }
 
+/* COMPANY + TIME */
 .university-validation-company {
   display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-right: auto;
+}
+
+.company-line {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  white-space: nowrap;
+  gap: 6px;
+}
+
+.university-validation-company img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  border-radius: 0;
 }
 
 .university-validation-company span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b1b1b;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+/* TIME */
 .university-validation-row small {
+  font-size: 12px;
+  color: #777;
   white-space: nowrap;
 }
 
+/* BUTTONS */
 .university-validation-actions {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: nowrap;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
+/* BUTTON STYLE */
 .university-green-btn,
 .university-red-btn {
-  min-width: 90px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-/* Agreement queue */
-.university-agreement-queue-row {
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-}
-
-.university-agreement-left {
+  width: 75px;
+  height: 30px;
+  padding: 0;
+  font-size: 12px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
+  justify-content: center;
 }
 
-.university-agreement-left strong,
-.university-agreement-left span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* =========================================
+   GRID (NO CHANGE - JUST CLEAN)
+   ========================================= */
+
+.university-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+  margin-top: 24px;
 }
 
-.university-agreement-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-  flex-shrink: 0;
+.placement-card { grid-column: 1; grid-row: 1; }
+.validations-card { grid-column: 2; grid-row: 1; }
+.agreements-card { 
+  grid-column: 1; 
+  grid-row: 2;
+  margin-top: -70px;
 }
-
-/* RTL only: keep same structure without crushing text */
-html[dir='rtl'] .university-validation-row {
-  grid-template-columns: auto minmax(95px, auto) minmax(120px, 0.8fr) minmax(260px, 1.5fr);
-}
-
-html[dir='rtl'] .university-validation-actions,
-html[dir='rtl'] .university-agreement-right {
-  justify-content: flex-start;
+.chart-card { grid-column: 2; grid-row: 2; }
+.clickable-card {
+  cursor: pointer;
 }
