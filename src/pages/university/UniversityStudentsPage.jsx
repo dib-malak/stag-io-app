@@ -21,7 +21,8 @@ function UniversityStudentsPage() {
   const [speciality, setSpeciality] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [selectedStudent, setSelectedStudent] = useState(null)
-
+  const [selectionMode, setSelectionMode] = useState(false)
+  const [selectedIds, setSelectedIds] = useState([])
   const translations = {
     EN: {
       pageTitle: 'Students',
@@ -126,6 +127,25 @@ function UniversityStudentsPage() {
     setSearchQuery(searchInput)
     setCurrentPage(1)
   }
+  const toggleSelect = (id) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+    )
+  }
+
+  // ✅ حذف
+  const handleDelete = () => {
+    alert('تم حذف: ' + selectedIds.join(', '))
+  }
+  const toggleSelectAll = () => {
+  if (selectedIds.length === visible.length) {
+    // إلغاء التحديد
+    setSelectedIds([])
+  } else {
+    // تحديد الكل (فقط العناصر المعروضة)
+    setSelectedIds(visible.map(item => item.id))
+  }
+}
 
   return (
     <UniversityLayout title={t.pageTitle}>
@@ -166,6 +186,20 @@ function UniversityStudentsPage() {
       </section>
 
       <section className="university-panel university-students-table-panel">
+        {selectionMode && (
+  <div style={{ marginBottom: '10px' }}>
+    <button onClick={handleDelete}>
+      🗑 Delete
+    </button>
+
+    <button onClick={() => {
+      setSelectionMode(false)
+      setSelectedIds([])
+    }}>
+      ❌Cancel
+    </button>
+  </div>
+)}
         <div className="university-filter-row university-students-filter-row">
           <div className="university-inner-search university-students-search">
             <FiSearch />
@@ -227,11 +261,22 @@ function UniversityStudentsPage() {
           </button>
         </div>
 
-        <table className="university-table university-students-table">
+        <table className={`university-table university-students-table ${selectionMode ? 'selection-mode' : ''}`}>
           <thead>
             <tr>
               <th className="university-students-checkbox-col">
-                <input type="checkbox" />
+                <input
+  type="checkbox"
+  checked={selectedIds.length === visible.length && visible.length > 0}
+  ref={(el) => {
+    if (el) {
+      el.indeterminate =
+        selectedIds.length > 0 &&
+        selectedIds.length < visible.length
+    }
+  }}
+  onChange={toggleSelectAll}
+/>
               </th>
               <th>{t.name}</th>
               <th>{t.level}</th>
@@ -244,9 +289,23 @@ function UniversityStudentsPage() {
 
           <tbody>
             {visible.map((item) => (
-              <tr key={item.id}>
+              <tr
+  key={item.id}
+  onMouseDown={() => {
+    const timer = setTimeout(() => {
+      setSelectionMode(true)
+    }, 600)
+
+    const cancel = () => clearTimeout(timer)
+    document.addEventListener('mouseup', cancel, { once: true })
+  }}
+>
                 <td className="university-students-checkbox-col">
-                  <input type="checkbox" />
+                  <input
+  type="checkbox"
+  checked={selectedIds.includes(item.id)}
+  onChange={() => toggleSelect(item.id)}
+/>
                 </td>
 
                 <td>

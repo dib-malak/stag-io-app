@@ -555,3 +555,34 @@
 [data-theme='dark'] .details-not-found p {
   color: var(--muted);
 }
+.company-rating-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.company-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.rating-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f3f6;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.rating-btn.active {
+  background: #2b6cb0;
+  color: white;
+}
+
+.rating-btn.active.dislike {
+  background: #4a5568;
+}

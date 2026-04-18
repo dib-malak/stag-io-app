@@ -12,6 +12,7 @@ const MESSAGE_STORAGE_KEY = 'stagio_student_messages'
 const APPLICATIONS_STORAGE_KEY = 'stagio_mock_applications'
 
 function StudentTopbar() {
+  const hasAgreement = localStorage.getItem('has_new_agreement') === 'true'
   const navigate = useNavigate()
   const { selectedLanguage } = useLanguage()
 
@@ -172,11 +173,40 @@ function StudentTopbar() {
   ])
 
   const notifications = useMemo(() => {
-    return [...messageNotifications, ...applicationNotifications].slice(0, 8)
-  }, [messageNotifications, applicationNotifications])
+  const agreementNotification = hasAgreement
+    ? [{
+        id: 'agreement',
+        type: 'agreement',
+        title: 'Agreement ready',
+        subtitle: 'Click to download your agreement',
+        time: 'now',
+        onClick: () => {
+          const pdf = localStorage.getItem('latest_agreement_pdf')
+          if (pdf) {
+            const link = document.createElement('a')
+            link.href = pdf
+            link.download = 'agreement.pdf'
+            link.click()
+          }
+
+          localStorage.removeItem('has_new_agreement')
+          window.location.reload()
+        }
+      }]
+    : []
+
+  return [
+    ...agreementNotification,
+    ...messageNotifications,
+    ...applicationNotifications
+  ].slice(0, 8)
+
+}, [hasAgreement, messageNotifications, applicationNotifications])
+
+
 
   const unreadCount = notifications.length
-
+  
   return (
     <header className="student-topbar">
       <div className="student-topbar-spacer"></div>

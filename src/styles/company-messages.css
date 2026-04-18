@@ -603,3 +603,10 @@
 [data-theme='dark'] .company-send-btn {
   background: var(--primary);
 }
+.company-message-item input {
+  margin-right: 8px;
+}
+.company-message-item.selected {
+  background: #e2e8f0; /* رمادي خفيف */
+  border-left: 4px solid #4b7ef1;
+}

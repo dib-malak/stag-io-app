@@ -6,6 +6,7 @@ import {
   FiHeart,
   FiMoon,
   FiSun,
+  FiFileText,
 } from 'react-icons/fi'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -48,6 +49,9 @@ function CompanyTopbar() {
       minutesAgo: '2 min ago',
       tenMinutesAgo: '10 min ago',
       hourAgo: '1 hour ago',
+      agreementReady: 'New agreement ready',
+agreementReadyText: 'A university-approved agreement is ready for your review and signature.',
+justNow: 'just now',
     },
     FR: {
       searchPlaceholder: 'Rechercher...',
@@ -61,6 +65,9 @@ function CompanyTopbar() {
       minutesAgo: 'il y a 2 min',
       tenMinutesAgo: 'il y a 10 min',
       hourAgo: 'il y a 1 heure',
+      agreementReady: 'Nouvelle convention prête',
+agreementReadyText: 'Une convention approuvée par l’université est prête pour votre révision et signature.',
+justNow: 'à l’instant',
     },
     AR: {
       searchPlaceholder: 'بحث...',
@@ -74,12 +81,29 @@ function CompanyTopbar() {
       minutesAgo: 'منذ دقيقتين',
       tenMinutesAgo: 'منذ 10 دقائق',
       hourAgo: 'منذ ساعة',
+      agreementReady: 'اتفاقية جديدة جاهزة',
+agreementReadyText: 'تم تجهيز اتفاقية مصادق عليها من الجامعة وهي جاهزة للمراجعة والتوقيع.',
+justNow: 'الآن',
     },
   }
 
   const t = translations[selectedLanguage] || translations.EN
 
   const notifications = [
+      {
+    id: 'agreement-001',
+    type: 'agreement',
+    title: t.agreementReady,
+    text: t.agreementReadyText,
+    time: t.justNow,
+    data: {
+      studentName: 'Chakib Rouribi',
+      studentEmail: 'assiadib@univ-constantine2.dz',
+      companyName: company?.name || 'Ooredoo',
+      internshipTitle: 'Software engineer intern',
+      universityName: 'Université Constantine 2',
+    },
+  },
     {
       id: 'notif-001',
       type: 'message',
@@ -129,22 +153,27 @@ function CompanyTopbar() {
     }
   }, [])
 
-  const handleNotificationClick = (item) => {
-    setIsNotificationsOpen(false)
+ const handleNotificationClick = (item) => {
+  setIsNotificationsOpen(false)
 
-    if (item.type === 'message') {
-      navigate('/company/messages')
-      return
-    }
-
-    navigate('/company/offers')
+  if (item.type === 'agreement') {
+    navigate('/company/agreement-view', { state: item.data })
+    return
   }
 
+  if (item.type === 'message') {
+    navigate('/company/messages')
+    return
+  }
+
+  navigate('/company/offers')
+}
   const getNotificationIcon = (type) => {
-    if (type === 'message') return <FiMessageCircle />
-    if (type === 'application') return <FiBriefcase />
-    return <FiHeart />
-  }
+  if (type === 'message') return <FiMessageCircle />
+  if (type === 'application') return <FiBriefcase />
+  if (type === 'agreement') return <FiFileText />
+  return <FiHeart />
+}
 
   return (
     <div className="company-topbar">

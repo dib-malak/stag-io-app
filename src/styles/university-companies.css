@@ -402,3 +402,13 @@
 [data-theme='dark'] .university-company-modal-grid strong {
   color: var(--text);
 }
+.university-companies-checkbox-col {
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+
+.selection-mode .university-companies-checkbox-col {
+  opacity: 1;
+  pointer-events: auto;
+}

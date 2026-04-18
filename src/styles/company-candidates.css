@@ -408,3 +408,11 @@
 [data-theme='dark'] .company-refuse-btn {
   background: #b91c1c;
 }
+.company-candidates-table-head {
+  transition: 0.2s;
+}
+
+/* اخفاء select all */
+.company-candidates-table-head:not(.selection-mode) .company-select-all-line {
+  display: none;
+}

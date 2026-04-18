@@ -111,7 +111,8 @@ function CompanyCandidatesPage() {
   const [status, setStatus] = useState('All')
   const [candidates, setCandidatesState] = useState(getCompanyCandidates())
   const [selectedId, setSelectedId] = useState(null)
-  const [checkedIds, setCheckedIds] = useState(['cand-001', 'cand-002'])
+  const [checkedIds, setCheckedIds] = useState([])
+  const [selectionMode, setSelectionMode] = useState(false)
   const [sendMessage, setSendMessage] = useState(true)
   const [currentPage, setCurrentPage] = useState(1)
   const [isBulkMenuOpen, setIsBulkMenuOpen] = useState(false)
@@ -410,16 +411,28 @@ function CompanyCandidatesPage() {
           </div>
         )}
 
-        <div className="company-candidates-table-head">
+        <div className={`company-candidates-table-head ${selectionMode ? 'selection-mode' : ''}`}>
+          {selectionMode && (
+  <div style={{ marginBottom: '10px' }}>
+    <button onClick={() => {
+      setSelectionMode(false)
+      setCheckedIds([])
+    }}>
+      ❌ Cancel
+    </button>
+  </div>
+)}
           <div className="company-candidates-head-left">
-            <label className="company-select-all-line">
-              <input
-                type="checkbox"
-                checked={areAllVisibleChecked}
-                onChange={handleSelectAllVisible}
-              />
-              <span>{t.selectAll}</span>
-            </label>
+            {selectionMode && (
+  <label className="company-select-all-line">
+    <input
+      type="checkbox"
+      checked={areAllVisibleChecked}
+      onChange={handleSelectAllVisible}
+    />
+    <span>{t.selectAll}</span>
+  </label>
+)}
 
             {checkedIds.length > 0 && (
               <div className="company-bulk-actions" ref={bulkMenuRef}>
@@ -461,15 +474,38 @@ function CompanyCandidatesPage() {
           <tbody>
             {paginatedCandidates.map((candidate) => (
               <tr
-                key={candidate.id}
-                className={selectedId === candidate.id ? 'selected-row' : ''}
-              >
+  key={candidate.id}
+  className={`
+    ${selectedId === candidate.id ? 'selected-row' : ''}
+    ${checkedIds.includes(candidate.id) ? 'selected-row' : ''}
+  `}
+
+  onMouseDown={() => {
+    const timer = setTimeout(() => {
+      setSelectionMode(true)
+      toggleCandidateCheck(candidate.id)
+    }, 600)
+
+    const cancel = () => clearTimeout(timer)
+    document.addEventListener('mouseup', cancel, { once: true })
+  }}
+
+  onClick={() => {
+    if (!selectionMode) {
+      setSelectedId(candidate.id) // فتح preview
+    } else {
+      toggleCandidateCheck(candidate.id) // تحديد
+    }
+  }}
+>
                 <td>
-                  <input
-                    type="checkbox"
-                    checked={checkedIds.includes(candidate.id)}
-                    onChange={() => toggleCandidateCheck(candidate.id)}
-                  />
+                  {selectionMode && (
+  <input
+    type="checkbox"
+    checked={checkedIds.includes(candidate.id)}
+    onChange={() => toggleCandidateCheck(candidate.id)}
+  />
+)}
                 </td>
 
                 <td onClick={() => setSelectedId(candidate.id)}>

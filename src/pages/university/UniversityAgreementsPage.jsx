@@ -26,6 +26,8 @@ function UniversityAgreementsPage() {
   const [agreements, setAgreements] = useState(() => getUniversityAgreements() || [])
   const [currentPage, setCurrentPage] = useState(1)
   const [acceptedIds, setAcceptedIds] = useState([])
+  const [selectionMode, setSelectionMode] = useState(false)
+const [selectedIds, setSelectedIds] = useState([])
   const [generatedFiles, setGeneratedFiles] = useState({})
   const [signatureImage, setSignatureImage] = useState(
     () => localStorage.getItem(SIGNATURE_STORAGE_KEY) || '',
@@ -175,6 +177,15 @@ function UniversityAgreementsPage() {
     setAgreements((prev) => prev.filter((item) => item.id !== id))
     setAcceptedIds((prev) => prev.filter((itemId) => itemId !== id))
   }
+  const toggleSelect = (id) => {
+  setSelectedIds((prev) =>
+    prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+  )
+}
+
+const handleDelete = () => {
+  alert('Deleted: ' + selectedIds.join(', '))
+}
 
   const getCanvasCoords = (event) => {
     const canvas = canvasRef.current
@@ -194,6 +205,15 @@ function UniversityAgreementsPage() {
       y: event.clientY - rect.top,
     }
   }
+  const toggleSelectAll = () => {
+  if (selectedIds.length === visible.length) {
+    // إلغاء التحديد
+    setSelectedIds([])
+  } else {
+    // تحديد الكل (فقط العناصر المعروضة)
+    setSelectedIds(visible.map(item => item.id))
+  }
+}
 
   const startDrawing = (event) => {
     const canvas = canvasRef.current
@@ -559,11 +579,36 @@ doc.text(
       </div>
 
       <section className="university-panel university-agreements-panel">
-        <table className="university-table university-agreements-table">
+        {selectionMode && (
+  <div style={{ marginBottom: '10px' }}>
+    <button onClick={handleDelete}>
+      🗑 Delete
+    </button>
+
+    <button onClick={() => {
+      setSelectionMode(false)
+      setSelectedIds([])
+    }}>
+      ❌ Cancel
+    </button>
+  </div>
+)}
+        <table className={`university-table university-agreements-table ${selectionMode ? 'selection-mode' : ''}`}>
           <thead>
             <tr>
               <th className="university-agreements-checkbox-col">
-                <input type="checkbox" />
+                <input
+  type="checkbox"
+  checked={selectedIds.length === visible.length && visible.length > 0}
+  ref={(el) => {
+    if (el) {
+      el.indeterminate =
+        selectedIds.length > 0 &&
+        selectedIds.length < visible.length
+    }
+  }}
+  onChange={toggleSelectAll}
+/>
               </th>
               <th>{t.student}</th>
               <th>{t.internship}</th>
@@ -578,9 +623,23 @@ doc.text(
               const generatedFile = generatedFiles[item.id]
 
               return (
-                <tr key={item.id}>
+                <tr
+  key={item.id}
+  onMouseDown={() => {
+    const timer = setTimeout(() => {
+      setSelectionMode(true)
+    }, 600)
+
+    const cancel = () => clearTimeout(timer)
+    document.addEventListener('mouseup', cancel, { once: true })
+  }}
+>
                   <td className="university-agreements-checkbox-col">
-                    <input type="checkbox" />
+                    <input
+  type="checkbox"
+  checked={selectedIds.includes(item.id)}
+  onChange={() => toggleSelect(item.id)}
+/>
                   </td>
 
                   <td>

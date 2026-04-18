@@ -21,7 +21,8 @@ function UniversityCompaniesPage() {
   const [status, setStatus] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [selectedCompany, setSelectedCompany] = useState(null)
-
+  const [selectionMode, setSelectionMode] = useState(false)
+  const [selectedIds, setSelectedIds] = useState([])
   const translations = {
     EN: {
       pageTitle: 'Companies',
@@ -130,6 +131,24 @@ function UniversityCompaniesPage() {
     setSearchQuery(searchInput)
     setCurrentPage(1)
   }
+  const toggleSelect = (id) => {
+  setSelectedIds((prev) =>
+    prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+  )
+}
+
+const handleDelete = () => {
+  alert('Deleted: ' + selectedIds.join(', '))
+} 
+const toggleSelectAll = () => {
+  if (selectedIds.length === visible.length) {
+    // إلغاء التحديد
+    setSelectedIds([])
+  } else {
+    // تحديد الكل (فقط العناصر المعروضة)
+    setSelectedIds(visible.map(item => item.id))
+  }
+}
 
   return (
     <UniversityLayout title={t.pageTitle}>
@@ -170,6 +189,20 @@ function UniversityCompaniesPage() {
       </section>
 
       <section className="university-panel university-companies-table-panel">
+        {selectionMode && (
+  <div style={{ marginBottom: '10px' }}>
+    <button onClick={handleDelete}>
+      🗑 Delete
+    </button>
+
+    <button onClick={() => {
+      setSelectionMode(false)
+      setSelectedIds([])
+    }}>
+      ❌ Cancel
+    </button>
+  </div>
+)}
         <div className="university-filter-row university-companies-filter-row">
           <div className="university-inner-search university-companies-search">
             <FiSearch />
@@ -216,11 +249,22 @@ function UniversityCompaniesPage() {
           </button>
         </div>
 
-        <table className="university-table university-companies-table">
+        <table className={`university-table university-companies-table ${selectionMode ? 'selection-mode' : ''}`}>
           <thead>
             <tr>
               <th className="university-companies-checkbox-col">
-                <input type="checkbox" />
+                <input
+  type="checkbox"
+  checked={selectedIds.length === visible.length && visible.length > 0}
+  ref={(el) => {
+    if (el) {
+      el.indeterminate =
+        selectedIds.length > 0 &&
+        selectedIds.length < visible.length
+    }
+  }}
+  onChange={toggleSelectAll}
+/>
               </th>
               <th>{t.company}</th>
               <th>{t.wilaya}</th>
@@ -233,9 +277,23 @@ function UniversityCompaniesPage() {
 
           <tbody>
             {visible.map((item) => (
-              <tr key={item.id}>
+              <tr
+  key={item.id}
+  onMouseDown={() => {
+    const timer = setTimeout(() => {
+      setSelectionMode(true)
+    }, 600)
+
+    const cancel = () => clearTimeout(timer)
+    document.addEventListener('mouseup', cancel, { once: true })
+  }}
+>
                 <td className="university-companies-checkbox-col">
-                  <input type="checkbox" />
+                  <input
+  type="checkbox"
+  checked={selectedIds.includes(item.id)}
+  onChange={() => toggleSelect(item.id)}
+/>
                 </td>
 
                 <td>

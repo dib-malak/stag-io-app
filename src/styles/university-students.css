@@ -404,3 +404,13 @@
 [data-theme='dark'] .university-student-modal-grid strong {
   color: var(--text);
 }
+.university-students-checkbox-col {
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+
+.selection-mode .university-students-checkbox-col {
+  opacity: 1;
+  pointer-events: auto;
+}

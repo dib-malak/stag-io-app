@@ -14,6 +14,8 @@ import {
   FaMoon,
   FaSun,
   FaTimes,
+  FaSearch,
+  FaRobot,
 } from 'react-icons/fa'
 import { BsStars } from 'react-icons/bs'
 
@@ -297,28 +299,28 @@ function HomePage() {
     },
   ]
 
-  const featureCards = [
-    {
-      icon: <BsStars />,
-      title: 'Effortless Search',
-      text: 'Get smart internship recommendations based on your skills.',
-    },
-    {
-      icon: <FaUserGraduate />,
-      title: 'AI Matching',
-      text: 'Easily filter and apply for internships that match your profile.',
-    },
-    {
-      icon: <FaBell />,
-      title: 'Instant Alerts',
-      text: 'Receive real-time notifications about new internships.',
-    },
-    {
-      icon: <FaHeadset />,
-      title: 'Dedicated Support',
-      text: 'Get assistance and guidance whenever you need it.',
-    },
-  ]
+ const featureCards = [
+  {
+    icon: <FaSearch />, // 🔍 بحث
+    title: 'Effortless Search',
+    text: 'Get smart internship recommendations based on your skills.',
+  },
+  {
+    icon: <FaRobot />, // 🤖 AI
+    title: 'AI Matching',
+    text: 'Easily filter and apply for internships that match your profile.',
+  },
+  {
+    icon: <FaBell />, // 🔔 تنبيهات
+    title: 'Instant Alerts',
+    text: 'Receive real-time notifications about new internships.',
+  },
+  {
+    icon: <FaHeadset />, // 🎧 دعم
+    title: 'Dedicated Support',
+    text: 'Get assistance and guidance whenever you need it.',
+  },
+]
 
   const companyLogos = [
     { src: condorLogo, alt: 'Condor' },

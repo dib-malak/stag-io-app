@@ -30,7 +30,7 @@ import CompanyProfileAccountPage from './pages/company/CompanyProfileAccountPage
 import CompanyProfileCompanyPage from './pages/company/CompanyProfileCompanyPage'
 import CompanyProfileNotificationsPage from './pages/company/CompanyProfileNotificationsPage'
 import CompanyHelpPage from './pages/company/CompanyHelpPage'
-
+import CompanyAgreementView from './pages/company/CompanyAgreementView'
 
 import UniversityLoginPage from './pages/university/UniversityLoginPage'
 import UniversityDashboardPage from './pages/university/UniversityDashboardPage'
@@ -73,6 +73,7 @@ function App() {
       <Route path="/company/profile/company" element={<CompanyProfileCompanyPage />} />
       <Route path="/company/profile/notifications" element={<CompanyProfileNotificationsPage />} />
       <Route path="/company/help" element={<CompanyHelpPage />} />
+      <Route path="/company/agreement-view" element={<CompanyAgreementView />} />
 
       <Route path="/university-login" element={<UniversityLoginPage />} />
       <Route path="/university/dashboard" element={<UniversityDashboardPage />} />

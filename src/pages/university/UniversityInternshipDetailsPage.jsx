@@ -54,22 +54,34 @@ function UniversityInternshipDetailsPage() {
     )
   }
 
-  const updateVote = (voteType) => {
-    const current = ratings[internship.id] || defaultRatings
-    let next = { ...current }
+ const updateVote = (voteType) => {
+  const current = ratings[internship.id] || defaultRatings
+  let next = { ...current }
 
-    if (voteType === 'like') {
+  if (voteType === 'like') {
+    if (current.userVote === 'like') {
+      next.likes -= 1
+      next.userVote = null
+    } else {
       next.likes += 1
+      if (current.userVote === 'dislike') next.dislikes -= 1
       next.userVote = 'like'
     }
+  }
 
-    if (voteType === 'dislike') {
+  if (voteType === 'dislike') {
+    if (current.userVote === 'dislike') {
+      next.dislikes -= 1
+      next.userVote = null
+    } else {
       next.dislikes += 1
+      if (current.userVote === 'like') next.likes -= 1
       next.userVote = 'dislike'
     }
-
-    setRatings({ ...ratings, [internship.id]: next })
   }
+
+  setRatings({ ...ratings, [internship.id]: next })
+}
 
   return (
     <section className="details-standalone-page">
@@ -82,40 +94,61 @@ function UniversityInternshipDetailsPage() {
         <div className="details-container">
           <div className="details-left">
             <h1>{internship.title}</h1>
+       
 
             <div className="details-info-box">
-              <div className="details-info-row">
-                <HiOutlineBriefcase />
-                <span>{internship.type}</span>
-              </div>
 
-              <div className="details-info-row">
-                <MdLocationOn />
-                <span>{internship.location}</span>
-              </div>
+  <div className="details-info-row">
+    <HiOutlineBriefcase />
+    <span>{internship.type}</span>
+  </div>
 
-              <div className="details-info-row">
-                <MdBusinessCenter />
-                <span>{internship.duration}</span>
-              </div>
+  <div className="details-info-row">
+    <MdLocationOn />
+    <span>{internship.location}</span>
+  </div>
 
-              <div className="details-info-row">
-                <MdCalendarToday />
-                <span>{internship.applicationDeadline}</span>
-              </div>
+  <div className="details-info-row">
+    <MdBusinessCenter />
+    <span>{internship.duration}</span>
+  </div>
 
-              <div className="details-rating-row">
-                <button onClick={() => updateVote('like')}>
-                  <FaRegThumbsUp />
-                  {internshipRating.likes}
-                </button>
+  <div className="details-info-row">
+    <MdCalendarToday />
+    <span>{internship.applicationDeadline}</span>
+  </div>
 
-                <button onClick={() => updateVote('dislike')}>
-                  <FaRegThumbsDown />
-                  {internshipRating.dislikes}
-                </button>
-              </div>
-            </div>
+  {/* ⭐ الصف الأخير: الشركة + التقييم */}
+  <div className="details-info-row company-rating-row">
+
+    {/* الشركة */}
+    <div className="company-info">
+      <MdBusinessCenter />
+      <span>{internship.companyName || 'Company name'}</span>
+    </div>
+
+    {/* التقييم */}
+    <div className="details-rating-row">
+      <button
+        className={internshipRating.userVote === 'like' ? 'active' : ''}
+        onClick={() => updateVote('like')}
+      >
+        <FaRegThumbsUp />
+        {internshipRating.likes}
+      </button>
+
+      <button
+        className={internshipRating.userVote === 'dislike' ? 'active' : ''}
+        onClick={() => updateVote('dislike')}
+      >
+        <FaRegThumbsDown />
+        {internshipRating.dislikes}
+      </button>
+    </div>
+
+  </div>
+
+</div>
 
             <div className="details-section">
               <h3>Description</h3>
@@ -125,7 +158,20 @@ function UniversityInternshipDetailsPage() {
                 ))}
               </ul>
             </div>
+            <div className="details-section">
+  <h3>Requirements & Skills</h3>
+
+  <div className="internship-skill-tags">
+    {internship.requirements?.map((skill) => (
+      <span key={skill} className="skill-tag">
+        {skill}
+      </span>
+    ))}
+  </div>
+</div>
           </div>
+          
+          
 
           {/* 🔥 SIDEBAR كامل */}
           <div className="internship-detail-side">
@@ -156,12 +202,7 @@ function UniversityInternshipDetailsPage() {
               </div>
             </div>
 
-            {/* TAGS */}
-            <div className="internship-side-tags-col">
-              {internship.requirements?.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
+           
 
             {/* POSTED */}
             <div className="internship-side-info-block">

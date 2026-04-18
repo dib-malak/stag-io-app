@@ -223,3 +223,13 @@
 [data-theme='dark'] .university-agreements-actions-col .university-red-btn {
   background: #ef4444;
 }
+.university-agreements-checkbox-col {
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+
+.selection-mode .university-agreements-checkbox-col {
+  opacity: 1;
+  pointer-events: auto;
+}

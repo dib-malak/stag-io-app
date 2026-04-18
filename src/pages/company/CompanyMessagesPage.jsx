@@ -62,6 +62,8 @@ function CompanyMessagesPage() {
   const [search, setSearch] = useState('')
   const [tab, setTab] = useState('All')
   const [selectedId, setSelectedId] = useState('thread-001')
+  const [selectionMode, setSelectionMode] = useState(false)
+const [selectedIds, setSelectedIds] = useState([])
   const [input, setInput] = useState('')
   const fileInputRef = useRef(null)
 
@@ -149,6 +151,41 @@ function CompanyMessagesPage() {
     setCompanyMessages(updated)
     setInput('')
   }
+  const toggleSelect = (id) => {
+  setSelectedIds((prev) =>
+    prev.includes(id)
+      ? prev.filter((i) => i !== id)
+      : [...prev, id]
+  )
+}
+
+const toggleSelectAll = () => {
+  const ids = filteredThreads.map(t => t.id)
+
+  if (selectedIds.length === ids.length) {
+    setSelectedIds([])
+  } else {
+    setSelectedIds(ids)
+  }
+}
+
+const deleteSelected = () => {
+  const updated = threads.filter(t => !selectedIds.includes(t.id))
+  setThreads(updated)
+  setCompanyMessages(updated)
+  setSelectedIds([])
+}
+
+const archiveSelected = () => {
+  const updated = threads.map(t =>
+    selectedIds.includes(t.id)
+      ? { ...t, archived: true }
+      : t
+  )
+  setThreads(updated)
+  setCompanyMessages(updated)
+  setSelectedIds([])
+}
 
   const handleChooseImage = () => {
     fileInputRef.current?.click()
@@ -217,12 +254,30 @@ function CompanyMessagesPage() {
             ))}
           </div>
 
-          <div className="company-message-select-all">
-            <label>
-              <input type="checkbox" />
-              <span>{t.selectAll}</span>
-            </label>
-          </div>
+          {selectionMode && (
+  <div className="company-message-select-all">
+    <label>
+      <input
+        type="checkbox"
+        checked={selectedIds.length === filteredThreads.length && filteredThreads.length > 0}
+        onChange={toggleSelectAll}
+      />
+      <span>{t.selectAll}</span>
+    </label>
+  </div>
+)}
+{selectionMode && (
+  <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
+    <button onClick={archiveSelected}>📦 Archive</button>
+    <button onClick={deleteSelected}>🗑 Delete</button>
+    <button onClick={() => {
+      setSelectionMode(false)
+      setSelectedIds([])
+    }}>
+      ❌ Cancel
+    </button>
+  </div>
+)}
 
           <div className="company-message-list">
             {filteredThreads.map((thread) => {
@@ -230,11 +285,31 @@ function CompanyMessagesPage() {
 
               return (
                 <button
-                  key={thread.id}
-                  type="button"
-                  className={`company-message-item ${activeThread?.id === thread.id ? 'active' : ''}`}
-                  onClick={() => handleSelectThread(thread.id)}
-                >
+  key={thread.id}
+  type="button"
+  className={`company-message-item 
+  ${activeThread?.id === thread.id ? 'active' : ''} 
+  ${selectedIds.includes(thread.id) ? 'selected' : ''}
+`}
+
+  onMouseDown={() => {
+    const timer = setTimeout(() => {
+      setSelectionMode(true)
+    }, 600)
+
+    const cancel = () => clearTimeout(timer)
+    document.addEventListener('mouseup', cancel, { once: true })
+  }}
+
+  onClick={() => {
+    if (!selectionMode) {
+      handleSelectThread(thread.id)
+    } else {
+      toggleSelect(thread.id)
+    }
+  }}
+>
+ 
                   <img src={thread.avatar} alt={thread.candidateName} />
 
                   <div className="company-message-item-content">

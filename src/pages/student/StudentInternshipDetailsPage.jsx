@@ -291,29 +291,40 @@ function StudentInternshipDetailsPage() {
                 <span>{deadlineDate}</span>
               </div>
 
-              <div className="details-rating-row">
-                <button
-                  type="button"
-                  className={`rating-btn ${
-                    internshipRating.userVote === 'like' ? 'active' : ''
-                  }`}
-                  onClick={() => updateVote('like')}
-                >
-                  <FaRegThumbsUp />
-                  <span>{internshipRating.likes}</span>
-                </button>
+              <div className="details-info-row company-rating-row">
 
-                <button
-                  type="button"
-                  className={`rating-btn ${
-                    internshipRating.userVote === 'dislike' ? 'active dislike' : ''
-                  }`}
-                  onClick={() => updateVote('dislike')}
-                >
-                  <FaRegThumbsDown />
-                  <span>{internshipRating.dislikes}</span>
-                </button>
-              </div>
+  {/* 🏢 Company */}
+  <div className="company-info">
+    <MdBusinessCenter />
+    <span>{internship.company}</span>
+  </div>
+
+  {/* ⭐ Rating */}
+  <div className="details-rating-row">
+    <button
+      type="button"
+      className={`rating-btn ${
+        internshipRating.userVote === 'like' ? 'active' : ''
+      }`}
+      onClick={() => updateVote('like')}
+    >
+      <FaRegThumbsUp />
+      <span>{internshipRating.likes}</span>
+    </button>
+
+    <button
+      type="button"
+      className={`rating-btn ${
+        internshipRating.userVote === 'dislike' ? 'active dislike' : ''
+      }`}
+      onClick={() => updateVote('dislike')}
+    >
+      <FaRegThumbsDown />
+      <span>{internshipRating.dislikes}</span>
+    </button>
+  </div>
+
+</div>
             </div>
 
             <div className="details-section">
